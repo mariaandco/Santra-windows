@@ -2,6 +2,11 @@
 #include "HTML/parser.h"
 #include "renderer/renderer.h"
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static int isStyle(const char *source, int offset)
 {
     return strncmp(source + offset, "style=\"", 7) == 0;

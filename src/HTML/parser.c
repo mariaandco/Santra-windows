@@ -5,6 +5,11 @@
 #include "renderer/renderer.h"
 #include "HTML/tokenizer.h"
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static void freeContentNodes(ContentNode *nodes, int ownsContent)
 {
     while (nodes)

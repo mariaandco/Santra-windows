@@ -5,6 +5,11 @@
 #include "network/network.h"
 #include "utils/mouse.h"
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static void updateAddressTexture(void)
 {
     SDL_Surface *surface = TTF_RenderUTF8_Blended(poppins_regular, searchBar.text,

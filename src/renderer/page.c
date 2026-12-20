@@ -2,6 +2,11 @@
 #include "browser/tabs.h"
 #include "HTML/parser.h"
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 void renderPage(Tab *tab)
 {
     if (!tab || !tab->titleTexture)

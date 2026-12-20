@@ -3,6 +3,8 @@
 #include "network/network.h"
 #include "renderer/renderer.h"
 
+#include "SDL_main.h"
+
 static void drawFrame(void)
 {
     updateTabLoads();
@@ -20,7 +22,7 @@ static void drawFrame(void)
     SDL_Delay(16);
 }
 
-int main(void)
+int SDL_main(int argc, char *argv[])
 {
     srand(1000);
     if (!initRenderer())

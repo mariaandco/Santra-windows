@@ -5,6 +5,30 @@ my plan is to use vcpkg for dependencies to make windows builds of this project 
 
 Additional things I am thinking of working on is adding some rudimentary javascript support to this project. 
 
+# Building for windows 
+
+install vcpkg 
+```powershell
+git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg; .\bootstrap-vcpkg.bat
+$env:VCPKG_ROOT = "C:\path\to\vcpkg"
+$env:PATH = "$env:VCPKG_ROOT;$env:PATH"
+```
+
+install dependencies
+.\vcpkg.exe install sdl2 sdl2-gfx sdl2-iamge
+.\vcpkg.exe install sdl2-ttf
+.\vcpkg.exe install curl
+.\vcpkg.exe install curl[core,ssl,sspi]
+
+then
+
+cmake -DCMAKE_TOOLCHAIN_FILE=path_to_vcpkg toolchain file -S . -B build -G Ninja 
+(or you can use visual studio)
+
+this branch has been modified to build on windows
+I have tested this as a Native ARM64 build on a Surface Laptop 7 running Windows 11
+
 Orriginal Readme.md follows
 ----------------------------
 

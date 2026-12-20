@@ -23,7 +23,8 @@ if(WIN32)
     endforeach()
     set(THREADS_PREFER_PTHREAD_FLAG ON)
     find_package(Threads REQUIRED)
-    set(EXTRA_LIBS SDL2::SDL2 SDL2_gfx::SDL2_gfx SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf CURL::libcurl Threads::Threads)
+    set(EXTRA_LIBS SDL2::SDL2 SDL2_gfx::SDL2_gfx SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf
+     SDL2::SDL2main CURL::libcurl Threads::Threads)
 else()
     # Linux: Use system packages
     find_package(PkgConfig REQUIRED)
@@ -53,7 +54,17 @@ endif()
 
 add_executable(main ${SRC_FILES})
 target_link_libraries(main PRIVATE ${EXTRA_LIBS})
+if(WIN32)
+ set_property(TARGET main PROPERTY C_STANDARD 11)
+ set_property(TARGET main PROPERTY WIN32_EXECUTABLE TRUE)
+
+target_compile_options(main PRIVATE
+  $<$<COMPILE_LANG_AND_ID:C,MSVC>:/experimental:c11atomics>
+)
+else()
 target_compile_options(main PRIVATE -Wall -pthread)
+endif()
+
 
 # Convenience target for running
 add_custom_target(run

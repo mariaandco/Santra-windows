@@ -4,6 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static int appendToken(ItemNode **head, ItemNode **tail, const char *content,
                        int isText, int isClosing)
 {

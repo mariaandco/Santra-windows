@@ -1,6 +1,11 @@
 #include "HTML/formatting.h"
 #include "renderer/renderer.h"
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static double tagFontSizePx(const TagNode *tag)
 {
     if (!tag)

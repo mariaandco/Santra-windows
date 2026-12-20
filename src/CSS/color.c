@@ -2,6 +2,11 @@
 
 #include <ctype.h>
 
+#ifdef _MSC_VER
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+#endif
+
 static int letterToIntColor(char value);
 
 void parseRGB(char *str, int start, int end, int *r, int *g, int *b)
