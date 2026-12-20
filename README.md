@@ -1,3 +1,63 @@
+ 2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+# Note
+
+this fork is a port of the browser to windows 
+my pla
+n is to use vcpkg for dependencies to make windows builds of this project for both x64 and ARM64. To do this I have switched build systems to CMake.
+
+Additional things I am thinking of working on is adding some rudimentary javascript support to this project. 
+
+for now work takes place in the cmake and windows branches and i try to track upstream with main.  
+
+Orriginal Readme.md follows
+----------------------------
+
 # Santra
 
 Santra is an experimental browser written in C with SDL2. It reads HTML, applies a subset of CSS, and draws text and boxes in a desktop window. The bundled pages make it easy to try the renderer and work on the parser or layout engine offline.
